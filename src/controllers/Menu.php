@@ -5,17 +5,18 @@ namespace Controller;
 use Twig\Error\LoaderError;
 
 /**
- * Class Menu (PHP version 8.5)
+ * Class Menu (PHP version 8.6)
  *
  * @author Rudy Mas <rudy.mas@rudymas.be>
  * @copyright 2024-2026 Rudy Mas (https://www.rudymas.be)
  * @license Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
- * @version 2026.05.22.0
+ * @version 2026.12.01.0
  * @package Tigress\Menu
  */
 class Menu
 {
     public array $menu = [];
+    public array $notifications = [];
     public string $output = '';
 
     /**
@@ -40,7 +41,7 @@ class Menu
      */
     public static function version(): string
     {
-        return '2026.05.22';
+        return '2026.12.01';
     }
 
     /**
@@ -59,5 +60,15 @@ class Menu
     public function setPosition(string $position): void
     {
         $this->position = $position;
+    }
+
+    public function addNotification(string $path, int $value): void
+    {
+        $this->notifications[$path] = $value;
+    }
+
+    public function getNotifications(): array
+    {
+        return $this->notifications;
     }
 }

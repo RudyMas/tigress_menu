@@ -3,12 +3,12 @@
 namespace Controller;
 
 /**
- * Class Tiles (PHP version 8.5)
+ * Class Tiles (PHP version 8.6)
  *
  * @author Rudy Mas <rudy.mas@rudymas.be>
  * @copyright 2024-2026 Rudy Mas (https://www.rudymas.be)
  * @license Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
- * @version 2026.05.22.0
+ * @version 2026.12.01.0
  * @package Tigress\Menu
  */
 class Tiles extends Menu
@@ -19,9 +19,10 @@ class Tiles extends Menu
      * @param string|array $jsonFileOrArray
      * @param bool $withSidebar
      * @param bool $showInfo
+     * @param bool $labelNotification
      * @return string
      */
-    public function createTiles(string|array $jsonFileOrArray, bool $withSidebar = false, bool $showInfo = false): string
+    public function createTiles(string|array $jsonFileOrArray, bool $withSidebar = false, bool $showInfo = false, bool $labelNotification = false): string
     {
         if (file_exists(SYSTEM_ROOT . '/src/menus/' . $jsonFileOrArray)) {
             $this->menu = json_decode(file_get_contents(SYSTEM_ROOT . '/src/menus/' . $jsonFileOrArray), true);
@@ -30,9 +31,9 @@ class Tiles extends Menu
         }
 
         if ($withSidebar === true) {
-            $output = $this->buildTilesWithSidebar($showInfo);
+            $output = $this->buildTilesWithSidebar($showInfo, $labelNotification);
         } else {
-            $output = $this->buildTiles($showInfo);
+            $output = $this->buildTiles($showInfo, $labelNotification);
         }
 
         return $output;
@@ -62,9 +63,10 @@ class Tiles extends Menu
      * @param string $key
      * @param array $value
      * @param bool $showInfo
+     * @param bool $labelNotification
      * @return string
      */
-    protected function createTile(string $key, array $value, bool $showInfo = false): string
+    protected function createTile(string $key, array $value, bool $showInfo = false, bool $labelNotification = false): string
     {
         $output = "<a href='{$value['url']}' target='{$value['target']}' style='overflow: hidden'>";
         if ($showInfo === true && !empty($value['info'])) {
@@ -74,6 +76,13 @@ class Tiles extends Menu
         }
         $output .= "<i class='{$value['icon']} fa-2x' style='color: {$value['iconColor']}'></i>";
         $output .= "<span class='label'>{$key}</span>";
+        if ($labelNotification === true && isset($this->notifications[$value['url']])) {
+            if (!empty($this->notifications[$value['url']])) {
+                $output .= "<span class='badge rounded-pill bg-danger' style='position: absolute; top: 0; right: 0'>{$this->notifications[$value['url']]}</span>";
+            } else {
+                $output .= "<span class='badge rounded-pill bg-danger' style='position: absolute; top: 0; right: 0'>&nbsp</span>";
+            }
+        }
         $output .= '</div>';
         $output .= '</a>';
         return $output;
@@ -83,9 +92,10 @@ class Tiles extends Menu
      * Build the tiles
      *
      * @param bool $showInfo
+     * @param bool $labelNotification
      * @return string
      */
-    protected function buildTiles(bool $showInfo = false): string
+    protected function buildTiles(bool $showInfo = false, bool $labelNotification = false): string
     {
         $userAccessLevel = $_SESSION['user']['access_level'] ?? 1;
         $output = '<div class="home-tiles">';
@@ -100,7 +110,7 @@ class Tiles extends Menu
                 foreach ($mainValue['children'] as $key => $value) {
                     if ($this->checkLevel($value, $userAccessLevel)) {
                         if (RIGHTS->checkRightsForSpecificPath($value['url'])) {
-                            $output .= $this->createTile($key, $value, $showInfo);
+                            $output .= $this->createTile($key, $value, $showInfo, $labelNotification);
                         } else {
                             $output .= $this->createGrayTile($key, $value);
                         }
@@ -119,9 +129,10 @@ class Tiles extends Menu
      * Build the tiles with sidebar
      *
      * @param bool $showInfo
+     * @param bool $labelNotification
      * @return string
      */
-    protected function buildTilesWithSidebar(bool $showInfo = false): string
+    protected function buildTilesWithSidebar(bool $showInfo = false, bool $labelNotification = false): string
     {
         return '<p>Not yet implemented!</p>';
     }
