@@ -8,7 +8,7 @@ namespace Controller;
  * @author Rudy Mas <rudy.mas@rudymas.be>
  * @copyright 2024-2026 Rudy Mas (https://www.rudymas.be)
  * @license Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
- * @version 2026.12.01.0
+ * @version 2026.12.03.0
  * @package Tigress\Menu
  */
 class Tiles extends Menu
@@ -74,7 +74,7 @@ class Tiles extends Menu
         } else {
             $output .= "<div class='{$value['button']} {$value['buttonColorClass']}'>";
         }
-        $output .= "<i class='{$value['icon']} fa-2x' style='color: {$value['iconColor']}'></i>";
+        $output .= "<i class='{$value['icon']} fa-2x {$value['iconColorClass']}' style='color: {$value['iconColor']}'></i>";
         $output .= "<span class='label'>{$key}</span>";
         if ($labelNotification === true && isset($this->notifications[$value['url']])) {
             if (!empty($this->notifications[$value['url']])) {
@@ -102,11 +102,13 @@ class Tiles extends Menu
         $output .= "<div class='row'>";
         foreach ($this->menu as $mainKey => $mainValue) {
             if ($this->checkLevel($mainValue, $userAccessLevel)) {
-                $text_align = $mainValue['align'] ?? 'left';
-                $backgroundColor = $mainValue['backgroundColor'] ?? '';
+                $textAlign = $mainValue['align'] ?? 'left';
+                $backgroundColor = $mainValue['backgroundColor'] ?? null;
+                $backgroundColorClass = $mainValue['backgroundColorClass'] ?? '';
+                $addSpace = (!empty($backgroundColor) || !empty($backgroundColorClass)) ? '&nbsp;' : '';
                 $color = $mainValue['color'] ?? '';
                 $output .= "<div class='col-lg-4 col-md-6 col-sm-12'>";
-                $output .= "<h5 class='Start {$color} {$backgroundColor}' style='text-align: {$text_align}'>{$mainKey}</h5>";
+                $output .= "<h5 class='Start {$color} {$backgroundColorClass}' style='text-align: {$textAlign}; background-color: {$backgroundColor}'>{$addSpace}{$mainKey}</h5>";
                 foreach ($mainValue['children'] as $key => $value) {
                     if ($this->checkLevel($value, $userAccessLevel)) {
                         if (RIGHTS->checkRightsForSpecificPath($value['url'])) {
