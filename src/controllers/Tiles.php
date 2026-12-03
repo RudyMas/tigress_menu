@@ -8,7 +8,7 @@ namespace Controller;
  * @author Rudy Mas <rudy.mas@rudymas.be>
  * @copyright 2024-2026 Rudy Mas (https://www.rudymas.be)
  * @license Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
- * @version 2026.12.03.0
+ * @version 2026.12.03.1
  * @package Tigress\Menu
  */
 class Tiles extends Menu
@@ -49,8 +49,8 @@ class Tiles extends Menu
     protected function createGrayTile(string $key, array $value): string
     {
         $output = "<a href='{$value['url']}' target='{$value['target']}' style='overflow: hidden; pointer-events: none; cursor: default'>";
-        $output .= "<div class='{$value['button']} grey'>";
-        $output .= "<i class='{$value['icon']} fa-2x' style='color: {$value['iconColor']}'></i>";
+        $output .= "<div class='{$value['button']} gray'>";
+        $output .= "<i class='{$value['icon']} fa-2x' style='color: gray'></i>";
         $output .= "<span class='label'>{$key}</span>";
         $output .= '</div>';
         $output .= '</a>';
